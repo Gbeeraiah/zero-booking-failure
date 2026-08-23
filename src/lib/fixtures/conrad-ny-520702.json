@@ -1,0 +1,1074 @@
+{
+  "resultCode": 200,
+  "resultMessage": "SUCCESS",
+  "duration": 662,
+  "version": "10.76.0",
+  "rguid": "4fa15506-051f-4e51-9cf6-e9c1c1ca3ab9",
+  "src": "v2h2p",
+  "errorCode": 0,
+  "hotel": {
+    "hotelId": "520702",
+    "name": "Conrad New York Downtown",
+    "brand": "Conrad",
+    "brandId": "137304",
+    "brandOwnerId": "19",
+    "description": "With 2000 pieces of artwork on display and an atrium, this all-suite property is located 1640 feet from the World Trade Center. Each room features a separate living room, 2 flat-screen TVs and an espresso machine. Guests can enjoy views of the Hudson River from some of the suites. The Atrio Restaurant offers Mediterranean cuisine, while the seasonal rooftop bar serves cocktails alongside a view of the Hudson River. Guests will also have access to the 24-hour fitness center. For those who enjoy shopping, Brookfield Place is across the street from Conrad New York and Westfield World Trade Center is 2133 feet from the property. ",
+    "hotelType": "RTL",
+    "starRating": 5,
+    "propertyTypeId": 204,
+    "pclnPropertyTypeId": 1003,
+    "heroImageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648313.jpg?k=9799b7a6b050bac49388a219098c9151402e98936fb31edffbbc994b0f5295fe&o=&a=2325679",
+    "location": {
+      "address": {
+        "addressLine1": "102 N End Ave",
+        "cityName": "New York",
+        "provinceCode": "NY",
+        "countryName": "United States",
+        "zip": "10281",
+        "phone": "212-945-0100",
+        "isoCountryCode": "US",
+        "isoCountryCodeReal": "US"
+      },
+      "longitude": -74.015299,
+      "latitude": 40.714906,
+      "timeZone": "America/New_York",
+      "neighborhoodId": "910051957",
+      "neighborhoodName": "Downtown - Wall Street",
+      "cityId": 3000016152,
+      "zoneId": "51957"
+    },
+    "policies": {
+      "checkInTime": "16:00",
+      "checkOutTime": "11:00",
+      "childrenDescription": "Children of all ages are welcome.\nChildren of age 0 to 2 stay free with cot.",
+      "petDescription": "Pets are allowed upon request. Charges may apply.",
+      "importantInfo": [
+        "Please note that car parking fees cover 1 entry and 1 exit per 24 hours/per stay. Please note that pets over 75 pounds cannot be accommodated at the hotel. To receive complimentary in-room WiFi, guests are invited to join the Hilton Honors Program.Guests are required to show a photo ID and credit card upon check-in. Please note that all Special Requests are subject to availability and additional charges may apply."
+      ]
+    },
+    "overallGuestRating": 9.1,
+    "totalReviewCount": 667,
+    "rooms": [
+      {
+        "roomId": "50209255",
+        "roomDisplaySource": "ENET",
+        "longDescription": "Deluxe Suite with Two Double Beds",
+        "roomDisplayName": "2 Double Beds - Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "818.91",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "2 Double Beds - Deluxe Suite",
+                "originalRoomRateDescription": "Deluxe Suite with Two Double Beds",
+                "grandTotal": "982.96",
+                "grandTotalExcludingTax": "851.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 2, "bedType": "DOUBLE", "sofa": false }],
+                  "roomType": "DELUXE SUITE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "50209255",
+                "pclnMasterRoomId": "52070200013",
+                "nightlyRateIncludingTaxesAndFees": "982.96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "644994538",
+        "roomDisplaySource": "ENET",
+        "longDescription": "Deluxe Suite with One King Bed",
+        "roomDisplayName": "1 King Bed - Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "818.91",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "1 King Bed - Deluxe Suite",
+                "originalRoomRateDescription": "Deluxe Suite with One King Bed",
+                "grandTotal": "982.96",
+                "grandTotalExcludingTax": "851.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "DELUXE SUITE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "644994538",
+                "pclnMasterRoomId": "52070200016",
+                "nightlyRateIncludingTaxesAndFees": "982.96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "829014250",
+        "roomDisplaySource": "ENET",
+        "longDescription": "DELUXE SUITE 2 DOUBLES MOB/HEAR ACCESS W/TUB",
+        "roomDisplayName": "2 Double Beds - Accessible Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "818.91",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "2 Double Beds - Accessible Deluxe Suite",
+                "originalRoomRateDescription": "DELUXE SUITE 2 DOUBLES MOB/HEAR ACCESS W/TUB",
+                "grandTotal": "982.96",
+                "grandTotalExcludingTax": "851.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 2, "bedType": "DOUBLE", "sofa": false }],
+                  "roomType": "DELUXE SUITE",
+                  "accessibility": "ACCESSIBLE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "829014250",
+                "pclnMasterRoomId": "52070200013",
+                "nightlyRateIncludingTaxesAndFees": "982.96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "1592794383",
+        "roomDisplaySource": "ENET",
+        "longDescription": "DELUXE SUITE 1 KING BED HEARING ACCESSIBLE",
+        "roomDisplayName": "1 King Bed - Accessible Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "818.91",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "1 King Bed - Accessible Deluxe Suite",
+                "originalRoomRateDescription": "DELUXE SUITE 1 KING BED HEARING ACCESSIBLE",
+                "grandTotal": "982.96",
+                "grandTotalExcludingTax": "851.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "DELUXE SUITE",
+                  "accessibility": "ACCESSIBLE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "1592794383",
+                "pclnMasterRoomId": "52070200014",
+                "nightlyRateIncludingTaxesAndFees": "982.96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "644117709",
+        "roomDisplaySource": "ENET",
+        "longDescription": "DELUXE SUITE 2 DOUBLES MOB ACCESS RI SHOWER",
+        "roomDisplayName": "2 Double Beds - Accessible Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "818.91",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "2 Double Beds - Accessible Deluxe Suite",
+                "originalRoomRateDescription": "DELUXE SUITE 2 DOUBLES MOB ACCESS RI SHOWER",
+                "grandTotal": "982.96",
+                "grandTotalExcludingTax": "851.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 2, "bedType": "DOUBLE", "sofa": false }],
+                  "roomType": "DELUXE SUITE",
+                  "accessibility": "ACCESSIBLE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "644117709",
+                "pclnMasterRoomId": "52070200601",
+                "nightlyRateIncludingTaxesAndFees": "982.96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "97630901",
+        "roomDisplaySource": "ENET",
+        "longDescription": "Deluxe Suite 2 Doubles Mob Access W/tub",
+        "roomDisplayName": "2 Double Beds - Accessible Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "818.91",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "2 Double Beds - Accessible Deluxe Suite",
+                "originalRoomRateDescription": "Deluxe Suite 2 Doubles Mob Access W/tub",
+                "grandTotal": "982.96",
+                "grandTotalExcludingTax": "851.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 2, "bedType": "DOUBLE", "sofa": false }],
+                  "roomType": "DELUXE SUITE",
+                  "accessibility": "ACCESSIBLE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "97630901",
+                "pclnMasterRoomId": "52070200610",
+                "nightlyRateIncludingTaxesAndFees": "982.96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "400554378",
+        "roomDisplaySource": "ENET",
+        "longDescription": "DELUXE SUITE 1 KING BED MOB ACCESS RI SHOWER",
+        "roomDisplayName": "1 King Bed - Accessible Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "818.91",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "1 King Bed - Accessible Deluxe Suite",
+                "originalRoomRateDescription": "DELUXE SUITE 1 KING BED MOB ACCESS RI SHOWER",
+                "grandTotal": "982.96",
+                "grandTotalExcludingTax": "851.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "DELUXE SUITE",
+                  "accessibility": "ACCESSIBLE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "400554378",
+                "pclnMasterRoomId": "52070200003",
+                "nightlyRateIncludingTaxesAndFees": "982.96"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "2140144046",
+        "roomDisplaySource": "ENET",
+        "longDescription": "Deluxe Suite 2 Doubles With Sofabed",
+        "roomDisplayName": "2 Double Beds + Sofabed - Deluxe Suite",
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "851.80",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "OPAQUE",
+                "planCode": "SA__00__NR",
+                "gdsName": "ENET",
+                "originalName": "2 Double Beds + Sofabed - Deluxe Suite",
+                "originalRoomRateDescription": "Deluxe Suite 2 Doubles With Sofabed",
+                "grandTotal": "1021.97",
+                "grandTotalExcludingTax": "885.66",
+                "grandTotalStrikeThroughPrice": "1430.98",
+                "savingsPct": "31.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [
+                    { "bedCount": 2, "bedType": "DOUBLE", "sofa": false },
+                    { "bedCount": 1, "bedType": "SOFABED", "sofa": false }
+                  ],
+                  "roomType": "DELUXE SUITE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "2140144046",
+                "pclnMasterRoomId": "52070200008",
+                "nightlyRateIncludingTaxesAndFees": "1021.97"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "5952125",
+        "roomDisplaySource": "BOOKING",
+        "longDescription": "Offering views of the Hudson River in the private bedroom, this 2-room suite features a separate living area decorated with hand-selected artwork and offers a sofa, a wet bar with Nespresso® machine and HDTV. The bathroom features a rainfall shower.",
+        "roomDisplayName": "King Suite with River View - Hearing Access",
+        "roomSize": 431,
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "956.42",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "PACKAGES",
+                "planCode": "24125976_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "HUDSON RIVER VIEW STE 1 KG HEARING ACCESSIBLE",
+                "originalRoomRateDescription": "HUDSON RIVER VIEW STE 1 KG HEARING ACCESSIBLE",
+                "grandTotal": "1146.98",
+                "grandTotalExcludingTax": "994.67",
+                "grandTotalStrikeThroughPrice": "1450.33",
+                "savingsPct": "24.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "SUITE",
+                  "views": ["RIVER"],
+                  "accessibility": "ACCESSIBLE",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["MICROWAVE", "FREE WIFI", "WIFI", "FRIDGE"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false }]
+                },
+                "masterRoomId": "3505294",
+                "pclnMasterRoomId": "52070200006",
+                "nightlyRateIncludingTaxesAndFees": "1146.98"
+              },
+              {
+                "programCode": "PACKAGES",
+                "planCode": "18824062_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "HUDSON RIVER VIEW STE 1 KG HEARING ACCESSIBLE",
+                "originalRoomRateDescription": "HUDSON RIVER VIEW STE 1 KG HEARING ACCESSIBLE",
+                "grandTotal": "1259.97",
+                "grandTotalExcludingTax": "1093.13",
+                "grandTotalStrikeThroughPrice": "1450.33",
+                "savingsPct": "16.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "SUITE",
+                  "views": ["RIVER"],
+                  "accessibility": "ACCESSIBLE",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["MICROWAVE", "FREE BREAKFAST", "FREE WIFI", "WIFI", "FRIDGE"],
+                  "benefits": [
+                    { "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false },
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false }
+                  ]
+                },
+                "masterRoomId": "3505294",
+                "pclnMasterRoomId": "52070200006",
+                "nightlyRateIncludingTaxesAndFees": "1259.97"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "King Suite with River View - Hearing Access",
+                "originalRoomRateDescription": "Offering views of the Hudson River in the private bedroom, this 2-room suite features a separate living area decorated with hand-selected artwork and offers a sofa, a wet bar with Nespresso® machine and HDTV. The bathroom features a rainfall shower.",
+                "grandTotal": "1450.20",
+                "grandTotalExcludingTax": "1259.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s)", "sofa": false }],
+                  "roomType": "SUITE",
+                  "amenities": [
+                    "Tea/Coffee maker", "Minibar", "Shower", "Safety deposit box", "TV", "Telephone",
+                    "Air conditioning", "Hairdryer", "Bathrobe", "Radio", "Desk", "Seating area",
+                    "Free toiletries", "Toilet", "Video", "Heating", "Slippers", "Cable channels",
+                    "Interconnected room(s) available", "Flat-screen TV", "Wake-up service", "Alarm clock",
+                    "Cribs", "Feather pillow", "Hypoallergenic pillow", "Smoke Alarm", "Privacy curtain",
+                    "FREE BREAKFAST", "FREE WIFI"
+                  ],
+                  "benefits": [
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false },
+                    { "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }
+                  ]
+                },
+                "masterRoomId": "5952125",
+                "pclnMasterRoomId": "52070200006",
+                "nightlyRateIncludingTaxesAndFees": "1450.20"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "5952126",
+        "roomDisplaySource": "BOOKING",
+        "longDescription": "Offering views of the Hudson River in the private bedroom, this one-bedroom suite features a separate living area decorated with artwork and offers a sofa, a wet bar with a coffee machine and a flat-screen TV. The bathroom features a rainfall shower.",
+        "roomDisplayName": "King Suite with Sofa Bed and River View",
+        "roomSize": 431,
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "956.43",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "PACKAGES",
+                "planCode": "24125976_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "RIVER VIEW SUITE W ONE KING BED AND SOFA BED",
+                "originalRoomRateDescription": "RIVER VIEW SUITE W ONE KING BED AND SOFA BED",
+                "grandTotal": "1146.97",
+                "grandTotalExcludingTax": "994.67",
+                "grandTotalStrikeThroughPrice": "1375.73",
+                "savingsPct": "19.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 3,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [
+                    { "bedCount": 1, "bedType": "SOFABED", "sofa": false },
+                    { "bedCount": 1, "bedType": "KING", "sofa": false }
+                  ],
+                  "roomType": "SUITE",
+                  "views": ["RIVER"],
+                  "accessibility": "",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["FREE WIFI", "WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false }]
+                },
+                "masterRoomId": "53853331",
+                "pclnMasterRoomId": "52070200007",
+                "nightlyRateIncludingTaxesAndFees": "1146.97"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "King Suite with Sofa Bed and River View",
+                "originalRoomRateDescription": "Offering views of the Hudson River in the private bedroom, this one-bedroom suite features a separate living area decorated with artwork and offers a sofa, a wet bar with a coffee machine and a flat-screen TV. The bathroom features a rainfall shower.",
+                "grandTotal": "1375.62",
+                "grandTotalExcludingTax": "1194.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 3,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s) and 1 Sofa bed", "sofa": false }],
+                  "roomType": "SUITE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "5952126",
+                "pclnMasterRoomId": "52070200007",
+                "nightlyRateIncludingTaxesAndFees": "1375.62"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "King Suite with Sofa Bed and River View",
+                "originalRoomRateDescription": "Offering views of the Hudson River in the private bedroom, this one-bedroom suite features a separate living area decorated with artwork and offers a sofa, a wet bar with a coffee machine and a flat-screen TV. The bathroom features a rainfall shower.",
+                "grandTotal": "1467.41",
+                "grandTotalExcludingTax": "1274.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 3,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s)", "sofa": false }],
+                  "roomType": "SUITE",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI"],
+                  "benefits": [
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false },
+                    { "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }
+                  ]
+                },
+                "masterRoomId": "5952126",
+                "pclnMasterRoomId": "52070200007",
+                "nightlyRateIncludingTaxesAndFees": "1467.41"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "5952121",
+        "roomDisplaySource": "BOOKING",
+        "longDescription": "This 2-room suite features a living room with a sectional sofa, a work space and a wet bar with a Nespresso® machine. The bedroom has an HDTV and the bathroom includes a roll-in shower.",
+        "roomDisplayName": "Executive King Suite with Roll-in Shower - Mobility Access",
+        "roomSize": 700,
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648576.jpg?k=81d667f75d5578c23e4a6940ac36a7f17e7c52052ce9ee77ae1c2078fb395e41&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "1151.88",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "PACKAGES",
+                "planCode": "18824062_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "Executive Suite 1 King Mob Access Ri Shower",
+                "originalRoomRateDescription": "Executive Suite 1 King Mob Access Ri Shower",
+                "grandTotal": "1379.96",
+                "grandTotalExcludingTax": "1197.69",
+                "grandTotalStrikeThroughPrice": "1588.04",
+                "savingsPct": "16.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "EXECUTIVE SUITE",
+                  "accessibility": "ACCESSIBLE",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI", "WIFI", "FRIDGE"],
+                  "benefits": [
+                    { "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false },
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false }
+                  ]
+                },
+                "masterRoomId": "3505300",
+                "pclnMasterRoomId": "52070200015",
+                "nightlyRateIncludingTaxesAndFees": "1379.96"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "Executive King Suite with Roll-in Shower - Mobility Access",
+                "originalRoomRateDescription": "This 2-room suite features a living room with a sectional sofa, a work space and a wet bar with a Nespresso® machine. The bedroom has an HDTV and the bathroom includes a roll-in shower.",
+                "grandTotal": "1584.40",
+                "grandTotalExcludingTax": "1379.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s)", "sofa": false }],
+                  "roomType": "SUITE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "5952121",
+                "pclnMasterRoomId": "52070200015",
+                "nightlyRateIncludingTaxesAndFees": "1584.40"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "5952113",
+        "roomDisplaySource": "BOOKING",
+        "longDescription": "This 2-room suite features a living room with a sectional sofa, a work space and a wet bar with a Nespresso® machine. The bedroom has an HDTV and the bathroom includes a rainfall shower and a soaking tub.",
+        "roomDisplayName": "Executive King Suite",
+        "roomSize": 700,
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648576.jpg?k=81d667f75d5578c23e4a6940ac36a7f17e7c52052ce9ee77ae1c2078fb395e41&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "1151.88",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "PACKAGES",
+                "planCode": "18824062_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "Executive Suite with One King Bed",
+                "originalRoomRateDescription": "Executive Suite with One King Bed",
+                "grandTotal": "1379.96",
+                "grandTotalExcludingTax": "1197.69",
+                "grandTotalStrikeThroughPrice": "1588.04",
+                "savingsPct": "16.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "EXECUTIVE SUITE",
+                  "accessibility": "",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI", "WIFI"],
+                  "benefits": [
+                    { "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false },
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false }
+                  ]
+                },
+                "masterRoomId": "3505291",
+                "pclnMasterRoomId": "52070200005",
+                "nightlyRateIncludingTaxesAndFees": "1379.96"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "Executive King Suite",
+                "originalRoomRateDescription": "This 2-room suite features a living room with a sectional sofa, a work space and a wet bar with a Nespresso® machine. The bedroom has an HDTV and the bathroom includes a rainfall shower and a soaking tub.",
+                "grandTotal": "1492.60",
+                "grandTotalExcludingTax": "1299.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s)", "sofa": false }],
+                  "roomType": "SUITE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "5952113",
+                "pclnMasterRoomId": "52070200005",
+                "nightlyRateIncludingTaxesAndFees": "1492.60"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "Executive King Suite",
+                "originalRoomRateDescription": "This 2-room suite features a living room with a sectional sofa, a work space and a wet bar with a Nespresso® machine. The bedroom has an HDTV and the bathroom includes a rainfall shower and a soaking tub.",
+                "grandTotal": "1584.40",
+                "grandTotalExcludingTax": "1379.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s)", "sofa": false }],
+                  "roomType": "SUITE",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI"],
+                  "benefits": [
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false },
+                    { "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }
+                  ]
+                },
+                "masterRoomId": "5952113",
+                "pclnMasterRoomId": "52070200005",
+                "nightlyRateIncludingTaxesAndFees": "1584.40"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "5952122",
+        "roomDisplaySource": "BOOKING",
+        "longDescription": "This corner suite features curated artwork throughout. The living room has a sectional sofa bed and a dining table that seats 4 guests. There is a wet bar with Nespresso® machine. The bathroom features a double vanity, a roll-in shower and a separate bathtub.",
+        "roomDisplayName": "Luxury King Suite with Sofa Bed and Roll-in Shower - Mobility Access",
+        "roomSize": 700,
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648577.jpg?k=6b9706f9120220eeedc20cf77a05d6c38a2f6e9e87861616525622a323b42e76&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "1318.94",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "PACKAGES",
+                "planCode": "18824062_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "Luxury Ste 1 Kg Mob Acc Ri Shwr W Sofa Bed",
+                "originalRoomRateDescription": "Luxury Ste 1 Kg Mob Acc Ri Shwr W Sofa Bed",
+                "grandTotal": "1578.97",
+                "grandTotalExcludingTax": "1371.10",
+                "grandTotalStrikeThroughPrice": "1817.56",
+                "savingsPct": "16.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 4,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [
+                    { "bedCount": 1, "bedType": "SOFABED", "sofa": false },
+                    { "bedCount": 1, "bedType": "KING", "sofa": false }
+                  ],
+                  "roomType": "LUXURY SUITE",
+                  "accessibility": "ACCESSIBLE",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI", "WIFI"],
+                  "benefits": [
+                    { "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false },
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false }
+                  ]
+                },
+                "masterRoomId": "3505288",
+                "pclnMasterRoomId": "52070200001",
+                "nightlyRateIncludingTaxesAndFees": "1578.97"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "Luxury King Suite with Sofa Bed and Roll-in Shower - Mobility Access",
+                "originalRoomRateDescription": "This corner suite features curated artwork throughout. The living room has a sectional sofa bed and a dining table that seats 4 guests. There is a wet bar with Nespresso® machine. The bathroom features a double vanity, a roll-in shower and a separate bathtub.",
+                "grandTotal": "1813.90",
+                "grandTotalExcludingTax": "1579.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 4,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s) and 1 Sofa bed", "sofa": false }],
+                  "roomType": "CORNER SUITE",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI"],
+                  "benefits": [
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false },
+                    { "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }
+                  ]
+                },
+                "masterRoomId": "5952122",
+                "pclnMasterRoomId": "52070200001",
+                "nightlyRateIncludingTaxesAndFees": "1813.90"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "5952116",
+        "roomDisplaySource": "BOOKING",
+        "longDescription": "Offering a view of Battery Park City in the bedroom, this corner suite features hardwood floors throughout and curated artwork. The living room has a sectional sofa bed and a dining table that seats 4 guests. There is a wet bar with Nespresso® machine and mini-bar.",
+        "roomDisplayName": "Luxury Corner King Suite with Sofa Bed",
+        "roomSize": 754,
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648577.jpg?k=6b9706f9120220eeedc20cf77a05d6c38a2f6e9e87861616525622a323b42e76&o=&a=2325679" }],
+        "displayableRates": [
+          {
+            "displayPrice": "1318.94",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "PACKAGES",
+                "planCode": "18824062_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "LUXURY CORNER SUITE W ONE KING BED - SOFA BED",
+                "originalRoomRateDescription": "LUXURY CORNER SUITE W ONE KING BED - SOFA BED",
+                "grandTotal": "1578.97",
+                "grandTotalExcludingTax": "1371.10",
+                "grandTotalStrikeThroughPrice": "1817.56",
+                "savingsPct": "16.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 4,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [
+                    { "bedCount": 1, "bedType": "KING", "sofa": false },
+                    { "bedCount": 1, "bedType": "SOFABED", "sofa": false }
+                  ],
+                  "roomType": "CORNER SUITE",
+                  "accessibility": "",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI", "WIFI"],
+                  "benefits": [
+                    { "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false },
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false }
+                  ]
+                },
+                "masterRoomId": "3505290",
+                "pclnMasterRoomId": "52070200009",
+                "nightlyRateIncludingTaxesAndFees": "1578.97"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "Luxury Corner King Suite with Sofa Bed",
+                "originalRoomRateDescription": "Offering a view of Battery Park City in the bedroom, this corner suite features hardwood floors throughout and curated artwork. The living room has a sectional sofa bed and a dining table that seats 4 guests. There is a wet bar with Nespresso® machine and mini-bar.",
+                "grandTotal": "1722.10",
+                "grandTotalExcludingTax": "1499.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 4,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s) and 1 Sofa bed", "sofa": false }],
+                  "roomType": "CORNER SUITE",
+                  "amenities": ["FREE WIFI"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }]
+                },
+                "masterRoomId": "5952116",
+                "pclnMasterRoomId": "52070200009",
+                "nightlyRateIncludingTaxesAndFees": "1722.10"
+              },
+              {
+                "programCode": "AGENCY",
+                "planCode": "BKG",
+                "gdsName": "BOOKING",
+                "originalName": "Luxury Corner King Suite with Sofa Bed",
+                "originalRoomRateDescription": "Offering a view of Battery Park City in the bedroom, this corner suite features hardwood floors throughout and curated artwork. The living room has a sectional sofa bed and a dining table that seats 4 guests. There is a wet bar with Nespresso® machine and mini-bar.",
+                "grandTotal": "1813.90",
+                "grandTotalExcludingTax": "1579.00",
+                "currencyCode": "USD",
+                "maxOccupancy": 4,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "1 King bed(s) and 1 Sofa bed", "sofa": false }],
+                  "roomType": "CORNER SUITE",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI"],
+                  "benefits": [
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false },
+                    { "code": "79B", "name": "Free Wifi", "enrichedByHotelContent": true }
+                  ]
+                },
+                "masterRoomId": "5952116",
+                "pclnMasterRoomId": "52070200009",
+                "nightlyRateIncludingTaxesAndFees": "1813.90"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "13478544",
+        "roomDisplaySource": "AGODA",
+        "longDescription": "One King Bed - Nonsmoking Suite with City View - Free Wifi, Fridge",
+        "roomDisplayName": "Conrad Suite",
+        "roomSize": 323,
+        "images": [{ "imageUrl": "https://pix8.agoda.net/hotelImages/2286352/461970984/cdfd2b03774deab240867d7ba29a0bcc.jpeg?ce=3&s=1024x768" }],
+        "displayableRates": [
+          {
+            "displayPrice": "2245.41",
+            "displayCurrency": "USD",
+            "originalRates": [
+              {
+                "programCode": "PACKAGES",
+                "planCode": "24125977_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "Conrad Suite",
+                "originalRoomRateDescription": "Conrad Suite",
+                "grandTotal": "2683.98",
+                "grandTotalExcludingTax": "2334.00",
+                "grandTotalStrikeThroughPrice": "3596.34",
+                "savingsPct": "28.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "text": "This booking is Non-Refundable and cannot be amended or modified. If you fail to arrive or cancel the booking, no refund will be given",
+                  "cancelPolicyCategory": "NON_REFUNDABLE",
+                  "freeRefundableFlag": false
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "SUITE",
+                  "accessibility": "",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["FREE WIFI", "WIFI", "FRIDGE"],
+                  "benefits": [{ "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false }]
+                },
+                "masterRoomId": "13478544",
+                "pclnMasterRoomId": "52070200017",
+                "nightlyRateIncludingTaxesAndFees": "2683.98"
+              },
+              {
+                "programCode": "PACKAGES",
+                "planCode": "18824062_PACKAGES_PACKAGES",
+                "gdsName": "AGODA",
+                "originalName": "Conrad Suite",
+                "originalRoomRateDescription": "Conrad Suite",
+                "grandTotal": "3122.97",
+                "grandTotalExcludingTax": "2716.54",
+                "grandTotalStrikeThroughPrice": "3596.34",
+                "savingsPct": "16.0",
+                "currencyCode": "USD",
+                "maxOccupancy": 2,
+                "cancellationPolicy": {
+                  "cancellableUntil": "09-05-2026 11:59 PM",
+                  "text": "This booking is fully refundable if you cancel before Saturday, Sep 5th, 2026 at 11:59 PM. This booking is Non-refundable after Saturday, Sep 5th, 2026 at 11:59 PM.",
+                  "cancelPolicyCategory": "FLEXIBLE_CANCELLATION",
+                  "freeRefundableFlag": true
+                },
+                "roomRateFeatures": {
+                  "beddingList": [{ "bedCount": 1, "bedType": "KING", "sofa": false }],
+                  "roomType": "SUITE",
+                  "accessibility": "",
+                  "smoking": "NONSMOKING",
+                  "amenities": ["FREE BREAKFAST", "FREE WIFI", "WIFI", "FRIDGE"],
+                  "benefits": [
+                    { "code": "79B", "name": "Free Wifi", "category": "Wifi", "enrichedByHotelContent": false },
+                    { "code": "74B", "name": "Breakfast included", "category": "Breakfast", "enrichedByHotelContent": false }
+                  ]
+                },
+                "masterRoomId": "13478544",
+                "pclnMasterRoomId": "52070200017",
+                "nightlyRateIncludingTaxesAndFees": "3122.97"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "roomId": "5952127",
+        "roomDisplaySource": "BOOKING",
+        "longDescription": "This one-bedroom suite is separated by frosted glass panels. There is a private bedroom equipped with a flat-screen TV, and a living room boasting a wet bar with coffee machine and mini-bar. The bathroom features a rainfall shower. This suite features contemporary art work and has one-touch climate control and lighting.",
+        "roomDisplayName": "Deluxe Suite with Two Double Beds and Sofa Bed",
+        "roomSize": 431,
+        "images": [{ "imageUrl": "https://q-xx.bstatic.com/xdata/images/hotel/max1024/837648380.jpg?k=dc096a1c913d79f00576d6a7dfef47b8e245df6bd1e6c57139012e6a1bd6b1f5&o=&a=2325679" }]
+      }
+    ]
+  },
+  "los": 1,
+  "numRooms": 1,
+  "skey": "1C4GL1AR0PD4B10RU1K56M00VAE|1787482419411"
+}

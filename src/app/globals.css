@@ -2,7 +2,40 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #14181f;
+
+  /* Horizon-approximation tokens (no access to the private @pcln/horizon
+     package in this environment) — a small brand-neutral-to-Priceline-like
+     token set: saturated primary blue, gold accent for deals, semantic
+     success/error, moderate radii. */
+  --pcln-blue-50: #eaf2fe;
+  --pcln-blue-100: #cfe3fd;
+  --pcln-blue-500: #1b6ef3;
+  --pcln-blue-600: #0f5ce0;
+  --pcln-blue-700: #0b47b3;
+
+  --pcln-gold-50: #fdf6e3;
+  --pcln-gold-400: #f2b90f;
+  --pcln-gold-500: #d99e00;
+
+  --pcln-gray-50: #f7f8fa;
+  --pcln-gray-100: #eef0f3;
+  --pcln-gray-200: #dfe3e8;
+  --pcln-gray-400: #9aa3af;
+  --pcln-gray-600: #5b6472;
+  --pcln-gray-900: #14181f;
+
+  --pcln-success-50: #e9f7ee;
+  --pcln-success-500: #1f9254;
+  --pcln-success-700: #146339;
+
+  --pcln-error-50: #fdecec;
+  --pcln-error-500: #d64545;
+  --pcln-error-700: #a52f2f;
+
+  --pcln-radius-sm: 0.375rem;
+  --pcln-radius-md: 0.5rem;
+  --pcln-radius-lg: 0.75rem;
 }
 
 @theme inline {
@@ -10,17 +43,39 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-pcln-blue-50: var(--pcln-blue-50);
+  --color-pcln-blue-100: var(--pcln-blue-100);
+  --color-pcln-blue-500: var(--pcln-blue-500);
+  --color-pcln-blue-600: var(--pcln-blue-600);
+  --color-pcln-blue-700: var(--pcln-blue-700);
+
+  --color-pcln-gold-50: var(--pcln-gold-50);
+  --color-pcln-gold-400: var(--pcln-gold-400);
+  --color-pcln-gold-500: var(--pcln-gold-500);
+
+  --color-pcln-gray-50: var(--pcln-gray-50);
+  --color-pcln-gray-100: var(--pcln-gray-100);
+  --color-pcln-gray-200: var(--pcln-gray-200);
+  --color-pcln-gray-400: var(--pcln-gray-400);
+  --color-pcln-gray-600: var(--pcln-gray-600);
+  --color-pcln-gray-900: var(--pcln-gray-900);
+
+  --color-pcln-success-50: var(--pcln-success-50);
+  --color-pcln-success-500: var(--pcln-success-500);
+  --color-pcln-success-700: var(--pcln-success-700);
+
+  --color-pcln-error-50: var(--pcln-error-50);
+  --color-pcln-error-500: var(--pcln-error-500);
+  --color-pcln-error-700: var(--pcln-error-700);
+
+  --radius-pcln-sm: var(--pcln-radius-sm);
+  --radius-pcln-md: var(--pcln-radius-md);
+  --radius-pcln-lg: var(--pcln-radius-lg);
 }
 
 body {
-  background: var(--background);
+  background: var(--pcln-gray-50);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
