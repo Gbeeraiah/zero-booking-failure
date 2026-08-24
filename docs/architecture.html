@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Recovery Architecture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FAFAF8;
+  --surface:#FFFFFF;
+  --surface-sunken:#F1F1EE;
+  --border:#DDDCD5;
+  --ink:#1C1F1B;
+  --ink-soft:#565A52;
+  --ink-faint:#8A8E82;
+  --accent:#1E5B4F;
+  --accent-soft:#E4EEE9;
+  --accent-ink:#123D35;
+  --gold:#B8863C;
+  --gold-soft:#F6ECD8;
+  --danger:#A8422F;
+  --danger-soft:#F7E7E1;
+  --code-bg:#F1F1EE;
+  --shadow: 0 1px 2px rgba(28,31,27,0.05), 0 6px 20px rgba(28,31,27,0.06);
+}
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    --bg:#15170F;
+    --surface:#1D2016;
+    --surface-sunken:#232619;
+    --border:#33362A;
+    --ink:#ECEBE3;
+    --ink-soft:#B4B7A9;
+    --ink-faint:#7E8172;
+    --accent:#6FBFA6;
+    --accent-soft:#22322B;
+    --accent-ink:#A8DDCB;
+    --gold:#D9AE64;
+    --gold-soft:#332B1A;
+    --danger:#D98B76;
+    --danger-soft:#332019;
+    --code-bg:#232619;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15170F;
+  --surface:#1D2016;
+  --surface-sunken:#232619;
+  --border:#33362A;
+  --ink:#ECEBE3;
+  --ink-soft:#B4B7A9;
+  --ink-faint:#7E8172;
+  --accent:#6FBFA6;
+  --accent-soft:#22322B;
+  --accent-ink:#A8DDCB;
+  --gold:#D9AE64;
+  --gold-soft:#332B1A;
+  --danger:#D98B76;
+  --danger-soft:#332019;
+  --code-bg:#232619;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  line-height:1.55;
+}
+.page{
+  max-width:960px;
+  margin:0 auto;
+  padding:56px 28px 96px;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:0.72rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+  background:var(--accent-soft);
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:4px;
+}
+h1{
+  font-size:clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  line-height:1.12;
+  letter-spacing:-0.01em;
+  margin:16px 0 8px;
+  text-wrap:balance;
+}
+.dek{
+  color:var(--ink-soft);
+  font-size:1.05rem;
+  max-width:640px;
+  margin:0 0 40px;
+}
+h2{
+  font-size:1.3rem;
+  letter-spacing:-0.01em;
+  margin:0 0 4px;
+  text-wrap:balance;
+}
+h2 .num{
+  font-family:"IBM Plex Mono", monospace;
+  color:var(--ink-faint);
+  font-size:0.85rem;
+  font-weight:500;
+  margin-right:10px;
+}
+.section-dek{
+  color:var(--ink-soft);
+  font-size:0.95rem;
+  margin:0 0 20px;
+  max-width:600px;
+}
+section{
+  margin-bottom:52px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  padding:22px 24px;
+}
+.diagram-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  padding:20px 18px 8px;
+  overflow-x:auto;
+}
+.layer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+  gap:14px;
+}
+.layer{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.layer .tag{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:0.68rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.layer h3{
+  font-size:1rem;
+  margin:6px 0 6px;
+}
+.layer p{
+  font-size:0.88rem;
+  color:var(--ink-soft);
+  margin:0;
+}
+.layer code{
+  display:block;
+  margin-top:10px;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:0.76rem;
+  color:var(--accent-ink);
+  background:var(--accent-soft);
+  border-radius:4px;
+  padding:2px 6px;
+  width:fit-content;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.88rem;
+}
+th{
+  text-align:left;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:0.68rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  border-bottom:1px solid var(--border);
+  padding:0 10px 10px 0;
+}
+td{
+  padding:10px 10px 10px 0;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+tr:last-child td{ border-bottom:none; }
+td code, .inline-code{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:0.82rem;
+  background:var(--code-bg);
+  border-radius:4px;
+  padding:1px 5px;
+}
+.pill{
+  display:inline-block;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:0.68rem;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  padding:2px 8px;
+  border-radius:99px;
+}
+.pill.primary{ background:var(--accent-soft); color:var(--accent-ink); }
+.pill.upsell{ background:var(--gold-soft); color:var(--gold); }
+.pill.fail{ background:var(--danger-soft); color:var(--danger); }
+.flow-steps{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  counter-reset:step;
+}
+.flow-steps li{
+  list-style:none;
+  counter-increment:step;
+  display:grid;
+  grid-template-columns:28px 1fr;
+  gap:12px;
+  align-items:start;
+  font-size:0.92rem;
+}
+.flow-steps li::before{
+  content: counter(step);
+  font-family:"IBM Plex Mono", monospace;
+  font-size:0.78rem;
+  color:var(--accent-ink);
+  background:var(--accent-soft);
+  width:24px; height:24px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.flow-steps b{ color:var(--ink); }
+.flow-steps span{ color:var(--ink-soft); }
+footer{
+  margin-top:64px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  color:var(--ink-faint);
+  font-size:0.8rem;
+  font-family:"IBM Plex Mono", monospace;
+}
+a{ color:var(--accent-ink); }
+
+figure{ margin:0; }
+figure svg{
+  display:block;
+  max-width:100%;
+  height:auto;
+  color:var(--ink-soft);
+}
+figure svg .box{ fill:var(--surface-sunken); stroke:var(--border); }
+figure svg .winner{ fill:var(--accent-soft); stroke:var(--accent); }
+figure svg .decision{ fill:var(--surface-sunken); stroke:var(--border); }
+figure svg text{ fill:var(--ink); font-family:"IBM Plex Sans", sans-serif; }
+figure svg .lbl{ fill:var(--ink-faint); font-family:"IBM Plex Mono", monospace; }
+figure svg .dashed{ stroke-dasharray:5 4; }
+figcaption{
+  margin-top:12px;
+  font-size:0.85rem;
+  color:var(--ink-soft);
+  max-width:640px;
+}
+.legend{
+  display:flex;
+  gap:22px;
+  margin-top:10px;
+  font-size:0.78rem;
+  color:var(--ink-faint);
+  align-items:center;
+}
+.legend .swatch{ display:inline-block; width:22px; height:0; border-top:2px solid var(--ink-faint); vertical-align:middle; margin-right:6px; }
+.legend .swatch.dashed{ border-top-style:dashed; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <span class="eyebrow">System architecture</span>
+  <h1>Zero Booking Failure — Recovery Prototype</h1>
+  <p class="dek">
+    A Next.js prototype that catches a failed hotel booking mid-checkout and immediately offers
+    two ranked, comparable alternatives — instead of a dead end. No backend: one static fixture,
+    client-side state, and a deterministic fail-then-succeed checkout simulation.
+  </p>
+
+  <section>
+    <h2><span class="num">01</span>Request flow, end to end</h2>
+    <p class="section-dek">From picking a rate on the Details page to recovering from a simulated inventory failure at Checkout — and where the two debug panels tap in without touching that state machine.</p>
+    <div class="diagram-card">
+      <figure>
+        <svg viewBox="0 0 860 700" role="img" aria-label="Sequence diagram: selecting a rate flows into BookingProvider, then Checkout attempts a booking; a failed attempt builds recommendations and opens the comparison modal, which can retry the attempt; a successful attempt renders the confirmation card. The Basket and Funnel debug panels read the room data and context state respectively, off to the side, without participating in the flow.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <!-- static data source -->
+          <rect class="box" x="20" y="30" width="190" height="50" rx="8"/>
+          <text x="115" y="50" text-anchor="middle" font-size="12" font-weight="600">rooms[]</text>
+          <text x="115" y="65" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">static fixture, lib/data/hotel.ts</text>
+
+          <!-- basket debug panel -->
+          <rect class="box" x="610" y="30" width="190" height="50" rx="8" stroke-dasharray="4 3"/>
+          <text x="705" y="50" text-anchor="middle" font-size="12" font-weight="600">BasketDebugPanel</text>
+          <text x="705" y="65" text-anchor="middle" font-size="11" opacity="0.75">every rate → both slots, pre-attempt</text>
+
+          <!-- details page -->
+          <rect class="box" x="290" y="120" width="200" height="50" rx="8"/>
+          <text x="390" y="140" text-anchor="middle" font-size="12" font-weight="600">Details page</text>
+          <text x="390" y="155" text-anchor="middle" font-size="11" opacity="0.75">/hotel/[hotelId]</text>
+
+          <!-- booking provider -->
+          <rect class="box" x="270" y="210" width="240" height="50" rx="8"/>
+          <text x="390" y="230" text-anchor="middle" font-size="12" font-weight="600">BookingProvider</text>
+          <text x="390" y="245" text-anchor="middle" font-size="11" opacity="0.75">React context + sessionStorage</text>
+
+          <!-- funnel debug panel -->
+          <rect class="box" x="610" y="210" width="190" height="50" rx="8" stroke-dasharray="4 3"/>
+          <text x="705" y="230" text-anchor="middle" font-size="12" font-weight="600">FunnelDebugPanel</text>
+          <text x="705" y="245" text-anchor="middle" font-size="11" opacity="0.75">funnelEvents log</text>
+
+          <!-- checkout page -->
+          <rect class="box" x="290" y="300" width="200" height="50" rx="8"/>
+          <text x="390" y="320" text-anchor="middle" font-size="12" font-weight="600">Checkout page</text>
+          <text x="390" y="335" text-anchor="middle" font-size="11" opacity="0.75">/checkout</text>
+
+          <!-- attempt checkout -->
+          <rect class="box" x="290" y="390" width="200" height="50" rx="8"/>
+          <text x="390" y="415" text-anchor="middle" font-size="12" font-weight="600">attemptCheckout()</text>
+
+          <!-- decision diamond -->
+          <polygon class="decision" points="390,460 490,505 390,550 290,505"/>
+          <text x="390" y="500" text-anchor="middle" font-size="11" font-weight="600">attempt</text>
+          <text x="390" y="514" text-anchor="middle" font-size="11" font-weight="600">≤ 1 ?</text>
+
+          <!-- comparison modal -->
+          <rect class="box winner" x="610" y="480" width="190" height="60" rx="8"/>
+          <text x="705" y="503" text-anchor="middle" font-size="12" font-weight="600">ComparisonModal</text>
+          <text x="705" y="518" text-anchor="middle" font-size="11" opacity="0.75">Slot 1 + Slot 2 vs. sold-out pick</text>
+          <text x="705" y="531" text-anchor="middle" font-size="11" opacity="0.75">bedding/occupancy/policy diff</text>
+
+          <!-- confirmation -->
+          <rect class="box winner" x="290" y="590" width="200" height="50" rx="8"/>
+          <text x="390" y="620" text-anchor="middle" font-size="12" font-weight="600">ConfirmationCard</text>
+
+          <!-- edges: static rooms -->
+          <path d="M115,80 L115,145 L285,145" fill="none" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="150" y="138" font-size="10.5" class="lbl">renders every rate</text>
+
+          <path class="dashed" d="M210,55 L605,55" fill="none" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="410" y="46" text-anchor="middle" font-size="10.5" class="lbl">buildRecommendations() per rate — before any attempt</text>
+
+          <!-- details -> provider -->
+          <line x1="390" y1="170" x2="390" y2="205" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="390" y="192" text-anchor="middle" font-size="10.5" class="lbl">selectRate(room, rate)</text>
+
+          <!-- provider -> funnel debug -->
+          <path class="dashed" d="M510,235 L605,235" fill="none" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="560" y="227" text-anchor="middle" font-size="10.5" class="lbl">reads</text>
+
+          <!-- provider -> checkout -->
+          <line x1="390" y1="260" x2="390" y2="295" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="390" y="282" text-anchor="middle" font-size="10.5" class="lbl">router.push('/checkout')</text>
+
+          <!-- checkout -> attempt -->
+          <line x1="390" y1="350" x2="390" y2="385" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="390" y="372" text-anchor="middle" font-size="10.5" class="lbl">Book &amp; Pay</text>
+
+          <!-- attempt -> diamond -->
+          <line x1="390" y1="440" x2="390" y2="456" stroke="currentColor" marker-end="url(#arrow)"/>
+
+          <!-- diamond -> comparison -->
+          <line x1="490" y1="505" x2="605" y2="509" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="548" y="497" text-anchor="middle" font-size="10.5" class="lbl">fails: INVENTORY_UNAVAILABLE</text>
+
+          <!-- diamond -> confirmation -->
+          <line x1="390" y1="550" x2="390" y2="585" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="390" y="571" text-anchor="middle" font-size="10.5" class="lbl">succeeds</text>
+
+          <!-- comparison -> attempt (retry) -->
+          <path class="dashed" d="M700,480 C 700,435 560,400 495,410" fill="none" stroke="currentColor" marker-end="url(#arrow)"/>
+          <text x="640" y="420" text-anchor="middle" font-size="10.5" class="lbl">chooseAlternative(slot) → retry</text>
+        </svg>
+        <figcaption>
+          Everything on the left is the real state machine a customer moves through. Everything dashed on the
+          right reads that same state (or the underlying room data) but never feeds back into it — the debug
+          panels are pure observers, safe to leave mounted in production-shaped code.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>Layers</h2>
+    <p class="section-dek">Four layers, each with one job — normalize the fixture, rank alternatives, hold state, and render.</p>
+    <div class="layer-grid">
+      <div class="layer">
+        <span class="tag">Data</span>
+        <h3>Fixture → internal model</h3>
+        <p>Parses the raw hotel-details JSON into typed <code class="inline-code">Room</code>/<code class="inline-code">RateOption</code> records — prices, bedding, occupancy, benefits, cancellation text, and the derived GDS/supplier name.</p>
+        <code>lib/data/normalize.ts</code>
+      </div>
+      <div class="layer">
+        <span class="tag">Ranking</span>
+        <h3>Recommendation engine</h3>
+        <p>Buckets rates by refundable × breakfast, hard-filters out room-type downgrades, then picks the two recovery slots by price-closeness and bed-count match.</p>
+        <code>lib/basket/{bucket,recommend,explain}.ts</code>
+      </div>
+      <div class="layer">
+        <span class="tag">State</span>
+        <h3>Booking context</h3>
+        <p>Holds the selection, computed recommendations, and checkout attempt count; persists to sessionStorage; logs every step to the funnel.</p>
+        <code>context/booking-context.tsx</code>
+      </div>
+      <div class="layer">
+        <span class="tag">UI</span>
+        <h3>Pages &amp; components</h3>
+        <p>Details room cards, Priceline-style checkout, the processing overlay, and the failure comparison modal.</p>
+        <code>app/**, components/**</code>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>The recommendation model</h2>
+    <p class="section-dek">
+      Two independent narrowing pipelines, each running over a different candidate set. Neither one will
+      surface a result that fails an earlier, harder constraint just because it scores well on price.
+    </p>
+    <div class="diagram-card">
+      <figure>
+        <svg viewBox="0 0 1040 260" role="img" aria-label="Two funnel diagrams. Slot 1 narrows from every other room, through a room-type-tier filter that drops downgrades, through a refundable-and-breakfast bucket match, to a final rank by bed-count match then smallest price difference, yielding Slot 1. Slot 2 narrows from the selected room's own other rates, through a filter that keeps only rates priced above the original, to a rank by lowest price, yielding Slot 2.">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <!-- row 1: slot 1 pipeline -->
+          <rect class="box" x="20" y="18" width="150" height="74" rx="8"/>
+          <text x="95" y="52" text-anchor="middle" font-size="12" font-weight="600">Other rooms</text>
+          <text x="95" y="67" text-anchor="middle" font-size="10.5" opacity="0.75">(excl. selected)</text>
+
+          <rect class="box" x="210" y="23" width="180" height="64" rx="8"/>
+          <text x="300" y="52" text-anchor="middle" font-size="12" font-weight="600">roomTypeTier ≥</text>
+          <text x="300" y="67" text-anchor="middle" font-size="12" font-weight="600">original's tier</text>
+
+          <rect class="box" x="430" y="28" width="190" height="54" rx="8"/>
+          <text x="525" y="50" text-anchor="middle" font-size="12" font-weight="600">bucket match</text>
+          <text x="525" y="65" text-anchor="middle" font-size="10.5" opacity="0.75">refund.+breakfast (flip if empty)</text>
+
+          <rect class="box" x="660" y="33" width="190" height="44" rx="8"/>
+          <text x="755" y="50" text-anchor="middle" font-size="12" font-weight="600">rank: bed-match,</text>
+          <text x="755" y="64" text-anchor="middle" font-size="11.5" font-weight="600">then min |Δ price|</text>
+
+          <rect class="box winner" x="890" y="33" width="130" height="44" rx="8"/>
+          <text x="955" y="59" text-anchor="middle" font-size="13" font-weight="700">Slot 1</text>
+
+          <line x1="170" y1="55" x2="205" y2="55" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <text x="187" y="45" text-anchor="middle" font-size="10" class="lbl">− downgrades</text>
+
+          <line x1="390" y1="55" x2="425" y2="55" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <text x="407" y="45" text-anchor="middle" font-size="10" class="lbl">− no rate</text>
+
+          <line x1="620" y1="55" x2="655" y2="55" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <text x="637" y="45" text-anchor="middle" font-size="10" class="lbl">− worse fit</text>
+
+          <line x1="850" y1="55" x2="885" y2="55" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <text x="867" y="45" text-anchor="middle" font-size="10" class="lbl">top 1</text>
+
+          <!-- row 2: slot 2 pipeline -->
+          <rect class="box" x="20" y="158" width="150" height="74" rx="8"/>
+          <text x="95" y="192" text-anchor="middle" font-size="12" font-weight="600">Selected room's</text>
+          <text x="95" y="207" text-anchor="middle" font-size="12" font-weight="600">other rates</text>
+
+          <rect class="box" x="210" y="168" width="180" height="54" rx="8"/>
+          <text x="300" y="190" text-anchor="middle" font-size="12" font-weight="600">price &gt;</text>
+          <text x="300" y="205" text-anchor="middle" font-size="12" font-weight="600">original</text>
+
+          <rect class="box" x="430" y="173" width="190" height="44" rx="8"/>
+          <text x="525" y="190" text-anchor="middle" font-size="12" font-weight="600">rank: min price</text>
+          <text x="525" y="204" text-anchor="middle" font-size="10.5" opacity="0.75">smallest upsell wins</text>
+
+          <rect class="box winner" x="660" y="173" width="130" height="44" rx="8"/>
+          <text x="725" y="199" text-anchor="middle" font-size="13" font-weight="700">Slot 2</text>
+
+          <line x1="170" y1="195" x2="205" y2="195" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <text x="187" y="185" text-anchor="middle" font-size="10" class="lbl">− ≤ original</text>
+
+          <line x1="390" y1="195" x2="425" y2="195" stroke="currentColor" marker-end="url(#arrow2)"/>
+
+          <line x1="620" y1="195" x2="655" y2="195" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <text x="637" y="185" text-anchor="middle" font-size="10" class="lbl">top 1</text>
+        </svg>
+        <figcaption>
+          Slot 1's funnel narrows the widest — it will drop a cheaper, better-priced room outright if that
+          room is a lower tier or the wrong bucket, then only optimizes price among what survives. Slot 2
+          runs entirely inside one room's own rate sheet, so it only ever has to rank by price. If either
+          funnel empties out, that slot is omitted rather than backfilled with a worse match.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>What the failure modal compares</h2>
+    <p class="section-dek">Every alternative is diffed against the sold-out pick, and only the fields that actually changed are shown.</p>
+    <ol class="flow-steps">
+      <li><b>Bedding</b><span> — <code class="inline-code">bedSummary</code> from each rate's <code class="inline-code">beddingList</code>, e.g. "1 King" vs "1 King + 1 Sofabed".</span></li>
+      <li><b>Occupancy</b><span> — <code class="inline-code">maxOccupancy</code> alongside <code class="inline-code">pricedOccupancy</code>, so "sleeps more" and "priced for more" are shown as distinct facts.</span></li>
+      <li><b>Cancellation policy</b><span> — the original policy text struck through, the alternative's policy text below it, not just the refundable/non-refundable badge.</span></li>
+      <li><b>Benefits</b><span> — set difference over each rate's <code class="inline-code">roomRateFeatures.benefits</code> list (never <code class="inline-code">amenities</code>): what's gained (<span style="color:var(--accent-ink)">+ Breakfast included</span>) and what's lost.</span></li>
+      <li><b>Pay timing</b><span> — <code class="inline-code">payWhenYouStayFlag</code>: "Pay now" vs. "Pay at the hotel," shown only when it differs from the original.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>Key files</h2>
+    <div class="card" style="overflow-x:auto; padding:18px 20px;">
+      <table>
+        <thead><tr><th>File</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>lib/fixtures/conrad-ny-520702.json</code></td><td>Static hotel-details API response — the only "data source".</td></tr>
+          <tr><td><code>lib/fixtures/raw/*.json</code></td><td>Full untrimmed API payloads, archived for reference — not read by the app.</td></tr>
+          <tr><td><code>lib/data/normalize.ts</code></td><td>Raw JSON → typed rooms/rates; derives GDS/supplier name from <code>gid</code> + <code>supplierId</code>, appends "AGENCY" from <code>targetProgramCode</code>.</td></tr>
+          <tr><td><code>lib/data/roomType.ts</code></td><td>Room-type tier table (<code>SUITE</code> &lt; <code>EXECUTIVE/CORNER</code> &lt; <code>LUXURY</code>) backing the no-downgrade guard.</td></tr>
+          <tr><td><code>lib/basket/recommend.ts</code></td><td><code>pickClosestPriceAlternative()</code> and <code>pickSameRoomUpsell()</code> — the two recovery slots; filters out any room-type downgrade before ranking.</td></tr>
+          <tr><td><code>lib/basket/explain.ts</code></td><td>Generates the plain-language "why this room" bullet list.</td></tr>
+          <tr><td><code>lib/booking/mockBooking.ts</code></td><td>Deterministic checkout simulator — attempt 1 fails, attempt 2+ succeeds.</td></tr>
+          <tr><td><code>lib/funnel/events.ts</code></td><td>Typed funnel events, mirrored to console and the debug panel.</td></tr>
+          <tr><td><code>context/booking-context.tsx</code></td><td>Global selection/recommendation/funnel state, sessionStorage-backed.</td></tr>
+          <tr><td><code>components/checkout/ComparisonModal.tsx</code></td><td>The recovery UI — side-by-side slots with the bedding/occupancy/cancellation/pay-timing/benefits diff.</td></tr>
+          <tr><td><code>components/debug/BasketDebugPanel.tsx</code></td><td>QA-only panel mapping every rate on Details to its pre-computed Slot 1/Slot 2, before any checkout attempt.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>zero-booking-failure · prototype · Next.js App Router + TypeScript</footer>
+</div>
+</body>
+</html>
