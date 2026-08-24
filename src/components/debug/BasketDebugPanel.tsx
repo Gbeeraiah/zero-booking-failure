@@ -50,7 +50,7 @@ function SlotCell({ slot }: { slot: RecommendationSlot | null }) {
         {slot.rate.hasBreakfast ? 'Breakfast' : 'No breakfast'}
       </p>
       <p className="text-pcln-gray-400">
-        {slot.rate.bedSummary || '—'} · tier={slot.tier} · beds{slot.bedCountMatch ? '=' : '≠'} ·{' '}
+        {slot.rate.bedSummary || '—'} · tier={slot.tier} · beds{slot.bedCountMatch ? '≥' : '<'}original ·{' '}
         {slot.isSameFamily ? 'sameMasterroomId' : 'differentMasterroomId'}
       </p>
       <p className="text-pcln-gray-400">

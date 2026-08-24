@@ -21,7 +21,11 @@ export function explainRecommendation(selected: { rate: RateOption }, alt: Recom
   } else if (alt.isSameFamily) {
     bullets.push('Same room');
   } else if (alt.bedCountMatch) {
-    bullets.push('Same number of beds');
+    const altBeds = alt.rate.totalBeds;
+    const selectedBeds = selected.rate.totalBeds;
+    bullets.push(
+      altBeds !== null && selectedBeds !== null && altBeds > selectedBeds ? 'More beds than your selection' : 'Same number of beds'
+    );
   } else {
     bullets.push('Closest available match');
   }

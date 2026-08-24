@@ -70,6 +70,30 @@ describe('pickClosestPriceAlternative', () => {
     expect(result?.tier).toBe('primary');
   });
 
+  it('treats a room with MORE beds than the original as a bed-count match, not a mismatch', () => {
+    // Regression test: a room with strictly fewer beds is a real downgrade to avoid, but a
+    // room with more beds is not — it should never lose the tiebreak to a far pricier exact
+    // match just because its bed count isn't identical.
+    const selectedRate = makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 1152.97 });
+    const selected = makeRoom({ roomId: 'selected', totalBeds: 1, rates: [selectedRate] });
+
+    const closePriceMoreBeds = makeRoom({
+      roomId: 'close-price-more-beds',
+      totalBeds: 2,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 1160.96 })],
+    });
+    const exactBedsFarPricier = makeRoom({
+      roomId: 'exact-beds-far-pricier',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 2683.98 })],
+    });
+
+    const result = pickClosestPriceAlternative([selected, closePriceMoreBeds, exactBedsFarPricier], selected, selectedRate);
+
+    expect(result?.room.roomId).toBe('close-price-more-beds');
+    expect(result?.bedCountMatch).toBe(true);
+  });
+
   it('picks the closest price among candidates with the same bed-count status', () => {
     const selectedRate = makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 100 });
     const selected = makeRoom({ roomId: 'selected', totalBeds: 2, rates: [selectedRate] });

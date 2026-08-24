@@ -6,6 +6,7 @@ import { isRateStillAvailable } from '@/lib/booking/revalidateRate';
 export interface Candidate {
   room: Room;
   rate: RateOption;
+  /** No downgrade in sleeping capacity — the candidate has the same or more beds than the original. */
   bedCountMatch: boolean;
   isSameFamily: boolean;
   tier: 'primary' | 'secondary';
@@ -16,7 +17,8 @@ export interface Candidate {
  * refundable+breakfast policy (falling back to the flipped-refundability
  * tier only if that bucket has no other room at all), so we never look like
  * we're baiting them into a pricier policy. Within that constraint, prefer
- * a room with the same bed count, then minimize the absolute price
+ * a room that doesn't downgrade sleeping capacity (same or more beds —
+ * fewer beds is the only real mismatch), then minimize the absolute price
  * difference from what they originally picked. Returns the full ranked
  * list (best first) so a caller can fall through to the next candidate if
  * the top one fails a later availability check.
@@ -199,8 +201,11 @@ function collectCandidates(
     if (!rate) continue;
 
     const { isSameFamily } = compareRooms(selectedRoom, room);
+    // "Match" means no downgrade in sleeping capacity — same or more beds than the original.
+    // A room with strictly fewer beds is the only real bed-count mismatch; more beds is at
+    // worst a non-issue and often a plus, so it's never penalized against an exact match.
     const bedCountMatch =
-      selectedRoom.totalBeds !== null && room.totalBeds !== null && selectedRoom.totalBeds === room.totalBeds;
+      selectedRoom.totalBeds !== null && room.totalBeds !== null && room.totalBeds >= selectedRoom.totalBeds;
 
     candidates.push({ room, rate, bedCountMatch, isSameFamily });
   }
