@@ -16,6 +16,9 @@ export function RateOptionRow({ rate, onBook }: RateOptionRowProps) {
           <p className="text-sm font-semibold text-pcln-blue-700">
             {rate.isRefundable ? 'Fully Refundable' : 'Non Refundable'}
           </p>
+          {rate.payWhenYouStayFlag && (
+            <p className="text-xs font-semibold text-pcln-gold-500">Pay at the hotel — no charge today</p>
+          )}
           {rate.savingsPct !== null && (
             <p className="text-xs text-pcln-blue-600">Returning guests save {rate.savingsPct}%</p>
           )}

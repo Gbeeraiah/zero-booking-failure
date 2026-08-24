@@ -10,13 +10,19 @@ export interface RateOption {
   isRefundable: boolean;
   hasBreakfast: boolean;
   totalPrice: number;
+  averageNightlyRate: number | null;
   priceExcludingTax: number | null;
   strikeThroughPrice: number | null;
   savingsPct: number | null;
   currency: string;
   maxOccupancy: number | null;
+  pricedOccupancy: number | null;
   totalBeds: number | null;
   bedSummary: string;
+  cancellationText: string | null;
+  benefits: string[];
+  payWhenYouStayFlag: boolean;
+  roomType: string | null;
   masterRoomId: string | null;
   pclnMasterRoomId: string | null;
   raw: unknown;
@@ -30,6 +36,8 @@ export interface Room {
   imageUrl: string | null;
   familyId: string | null;
   totalBeds: number | null;
+  roomType: string | null;
+  roomTypeTier: number;
   rates: RateOption[];
 }
 

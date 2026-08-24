@@ -11,13 +11,19 @@ function makeRate(overrides: Partial<RateOption> = {}): RateOption {
     isRefundable: false,
     hasBreakfast: false,
     totalPrice: 100,
+    averageNightlyRate: null,
     priceExcludingTax: null,
     strikeThroughPrice: null,
     savingsPct: null,
     currency: 'USD',
     maxOccupancy: null,
+    pricedOccupancy: null,
     totalBeds: null,
     bedSummary: '',
+    cancellationText: null,
+    benefits: [],
+    payWhenYouStayFlag: false,
+    roomType: null,
     masterRoomId: null,
     pclnMasterRoomId: null,
     raw: {},
@@ -34,6 +40,8 @@ function makeRoom(overrides: Partial<Room> = {}): Room {
     imageUrl: null,
     familyId: null,
     totalBeds: null,
+    roomType: 'SUITE',
+    roomTypeTier: 1,
     rates: [],
     ...overrides,
   };
@@ -102,6 +110,27 @@ describe('pickClosestPriceAlternative', () => {
 
     const result = pickClosestPriceAlternative([selected, noMatch], selected, selectedRate);
     expect(result).toBeNull();
+  });
+
+  it('never recommends a room-type downgrade even if it is the closest price', () => {
+    const selectedRate = makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 100 });
+    const selected = makeRoom({ roomId: 'selected', roomType: 'LUXURY SUITE', roomTypeTier: 3, rates: [selectedRate] });
+
+    const cheaperButLowerTier = makeRoom({
+      roomId: 'lower-tier',
+      roomType: 'SUITE',
+      roomTypeTier: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 101 })],
+    });
+    const pricierButSameTier = makeRoom({
+      roomId: 'same-tier',
+      roomType: 'LUXURY SUITE',
+      roomTypeTier: 3,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 150 })],
+    });
+
+    const result = pickClosestPriceAlternative([selected, cheaperButLowerTier, pricierButSameTier], selected, selectedRate);
+    expect(result?.room.roomId).toBe('same-tier');
   });
 });
 

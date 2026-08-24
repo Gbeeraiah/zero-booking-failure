@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { BookingProvider } from "@/context/booking-context";
 import { FunnelDebugPanel } from "@/components/debug/FunnelDebugPanel";
+import { BasketDebugPanel } from "@/components/debug/BasketDebugPanel";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <BookingProvider>
           {children}
+          <BasketDebugPanel />
           <FunnelDebugPanel />
         </BookingProvider>
       </body>

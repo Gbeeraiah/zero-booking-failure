@@ -1,4 +1,5 @@
 import type { RateOption, Room } from './types';
+import { deriveRoomType, roomTypeTier } from './roomType';
 
 function stripHtml(text: string | undefined | null): string {
   if (!text) return '';
@@ -17,6 +18,58 @@ function parseInteger(value: unknown): number | null {
   if (value === undefined || value === null) return null;
   const numeric = Number(value);
   return Number.isFinite(numeric) ? Math.round(numeric) : null;
+}
+
+// GID's first digit identifies the top-level GDS. For ENET (prefix 5), supplierId
+// identifies the underlying supplier behind ENET.
+const ENET_SUPPLIER_NAMES: Record<string, string> = {
+  '1001': 'Hotelbeds',
+  '1002': 'Hotelbeds',
+  '2001': 'Getaroom / GAR',
+  '2002': 'Getaroom / GAR',
+  '3001': 'Agoda SuperAgg',
+  '4001': 'WebBeds',
+  '4002': 'WebBeds',
+  '5001': 'W2M',
+  '5002': 'W2M',
+  '6001': 'TFN',
+};
+
+const GID_PREFIX_NAMES: Record<string, string> = {
+  '0': 'None',
+  '1': 'Pegasus',
+  '2': 'Booking',
+  '3': 'Agoda',
+  '4': 'Worldspan',
+  '6': 'Tourico',
+  '7': 'Hotelbeds',
+};
+
+function deriveGdsName(gid: unknown, supplierId: unknown): string | null {
+  if (gid === undefined || gid === null) return null;
+  const prefix = String(gid)[0];
+  if (prefix === '5') {
+    const supplierKey = supplierId === undefined || supplierId === null ? '' : String(supplierId);
+    const enetSupplier = ENET_SUPPLIER_NAMES[supplierKey];
+    return enetSupplier ? `ENET → ${enetSupplier}` : 'ENET';
+  }
+  return GID_PREFIX_NAMES[prefix] ?? null;
+}
+
+function withAgencyTag(supplierName: string, targetProgramCode: unknown): string {
+  return String(targetProgramCode ?? '').toUpperCase() === 'AGENCY' ? `${supplierName} AGENCY` : supplierName;
+}
+
+function summarizeBenefits(rateFeatures: any): string[] {
+  const benefits: any[] = rateFeatures?.benefits ?? [];
+
+  const names = new Set<string>();
+  for (const benefit of benefits) {
+    const name = String(benefit?.name ?? '').trim();
+    if (name) names.add(name);
+  }
+
+  return Array.from(names);
 }
 
 function hasBreakfastFeature(rateFeatures: any): boolean {
@@ -56,7 +109,12 @@ function normalizeRoomRates(rawRoom: any): RateOption[] {
   for (const displayableRate of displayableRates) {
     const originalRates: any[] = displayableRate?.originalRates ?? [];
     for (const originalRate of originalRates) {
-      const totalPrice = parsePrice(originalRate?.grandTotal ?? originalRate?.nightlyRateIncludingTaxesAndFees);
+      const totalPrice = parsePrice(
+        originalRate?.grandTotal ??
+          originalRate?.nightlyRateIncludingTaxesAndFees ??
+          originalRate?.price?.pay_now?.total?.charge?.amount ??
+          originalRate?.price?.pay_later?.total?.charge?.amount
+      );
       if (totalPrice === null) {
         if (process.env.NODE_ENV !== 'production') {
           // eslint-disable-next-line no-console
@@ -68,20 +126,36 @@ function normalizeRoomRates(rawRoom: any): RateOption[] {
       }
 
       const { totalBeds, bedSummary } = summarizeBedding(originalRate?.roomRateFeatures?.beddingList);
+      const priceExcludingTax = parsePrice(originalRate?.grandTotalExcludingTax);
 
       rates.push({
         priceKey: originalRate?.priceKey ?? `${rawRoom?.roomId}-${rates.length}`,
-        supplier: originalRate?.gdsName ?? rawRoom?.roomDisplaySource ?? 'UNKNOWN',
+        supplier: withAgencyTag(
+          deriveGdsName(originalRate?.gid, originalRate?.supplierId) ?? 'UNKNOWN',
+          originalRate?.targetProgramCode
+        ),
         isRefundable: Boolean(originalRate?.cancellationPolicy?.freeRefundableFlag),
         hasBreakfast: hasBreakfastFeature(originalRate?.roomRateFeatures),
         totalPrice,
-        priceExcludingTax: parsePrice(originalRate?.grandTotalExcludingTax),
+        // Real payloads carry a distinct pre-tax nightly rate; for a 1-night stay this
+        // is equivalent to the pre-tax total, which fixtures lacking the raw field do carry.
+        averageNightlyRate: parsePrice(originalRate?.averageNightlyRate) ?? priceExcludingTax,
+        priceExcludingTax,
         strikeThroughPrice: parsePrice(originalRate?.grandTotalStrikeThroughPrice),
         savingsPct: parseInteger(originalRate?.savingsPct),
         currency: originalRate?.currencyCode ?? 'USD',
         maxOccupancy: parseInteger(originalRate?.maxOccupancy),
+        pricedOccupancy:
+          parseInteger(originalRate?.alternate_info?.priced_room_occupancy) ||
+          parseInteger(originalRate?.pricedOccupancy) ||
+          Math.min(2, parseInteger(originalRate?.maxOccupancy) ?? 2),
         totalBeds,
         bedSummary,
+        cancellationText:
+          originalRate?.cancellationPolicy?.text ?? originalRate?.alternate_info?.cancellation_policy_category ?? null,
+        benefits: summarizeBenefits(originalRate?.roomRateFeatures),
+        payWhenYouStayFlag: Boolean(originalRate?.payWhenYouStayFlag),
+        roomType: originalRate?.roomRateFeatures?.roomType ?? null,
         masterRoomId: originalRate?.masterRoomId ?? null,
         pclnMasterRoomId: originalRate?.pclnMasterRoomId ?? null,
         raw: originalRate,
@@ -121,14 +195,18 @@ export function normalizeHotel(raw: any): Room[] {
 
   return rawRooms.map((rawRoom) => {
     const rates = normalizeRoomRates(rawRoom);
+    const displayName = rawRoom?.roomDisplayName ?? '';
+    const roomType = deriveRoomType(rates.map((r) => r.roomType), displayName);
     return {
       roomId: String(rawRoom?.roomId ?? ''),
-      displayName: rawRoom?.roomDisplayName ?? '',
+      displayName,
       description: stripHtml(rawRoom?.longDescription),
       roomSize: parseInteger(rawRoom?.roomSize),
       imageUrl: rawRoom?.images?.[0]?.imageUrl ?? null,
       familyId: deriveFamilyId(rates),
       totalBeds: mostFrequent(rates.map((r) => r.totalBeds)),
+      roomType,
+      roomTypeTier: roomTypeTier(roomType),
       rates,
     } satisfies Room;
   });

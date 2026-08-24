@@ -11,6 +11,8 @@ function makeRoom(overrides: Partial<Room>): Room {
     imageUrl: null,
     familyId: null,
     totalBeds: null,
+    roomType: 'SUITE',
+    roomTypeTier: 1,
     rates: [],
     ...overrides,
   };

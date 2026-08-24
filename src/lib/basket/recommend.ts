@@ -96,6 +96,8 @@ function collectCandidates(allRooms: Room[], selectedRoom: Room, bucket: ReturnT
 
   for (const room of allRooms) {
     if (room.roomId === selectedRoom.roomId) continue;
+    // Never recommend a downgrade — the alternative's room type must be the same tier or better.
+    if (room.roomTypeTier < selectedRoom.roomTypeTier) continue;
     const rate = getCheapestMatchingRate(room, bucket);
     if (!rate) continue;
 
