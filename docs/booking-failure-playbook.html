@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Failure Playbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F4EF;
+  --surface:#FFFFFF;
+  --surface-sunken:#E9EAE2;
+  --border:#D7D9CD;
+  --ink:#15190F;
+  --ink-soft:#4B5147;
+  --ink-faint:#868C7B;
+  --accent:#B9762E;
+  --accent-ink:#7A4C1B;
+  --accent-soft:#F3E4CF;
+  --pro:#2E6B57;
+  --pro-soft:#E1EEE8;
+  --con:#93392A;
+  --con-soft:#F3E1DC;
+  --shadow: 0 1px 2px rgba(21,25,15,0.05), 0 8px 24px rgba(21,25,15,0.06);
+}
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    --bg:#12140E;
+    --surface:#1B1E15;
+    --surface-sunken:#232619;
+    --border:#343728;
+    --ink:#EDEBE1;
+    --ink-soft:#B9B9AA;
+    --ink-faint:#83867A;
+    --accent:#D99A52;
+    --accent-ink:#F0C48C;
+    --accent-soft:#2E2415;
+    --pro:#6FBFA0;
+    --pro-soft:#1C332A;
+    --con:#D9836F;
+    --con-soft:#332019;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 28px rgba(0,0,0,0.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12140E;
+  --surface:#1B1E15;
+  --surface-sunken:#232619;
+  --border:#343728;
+  --ink:#EDEBE1;
+  --ink-soft:#B9B9AA;
+  --ink-faint:#83867A;
+  --accent:#D99A52;
+  --accent-ink:#F0C48C;
+  --accent-soft:#2E2415;
+  --pro:#6FBFA0;
+  --pro-soft:#1C332A;
+  --con:#D9836F;
+  --con-soft:#332019;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 28px rgba(0,0,0,0.4);
+}
+
+* { box-sizing:border-box; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Public Sans", ui-sans-serif, system-ui, sans-serif;
+  line-height:1.6;
+}
+.page{
+  max-width:900px;
+  margin:0 auto;
+  padding:64px 28px 100px;
+}
+.eyebrow{
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:0.72rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+  background:var(--accent-soft);
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:3px;
+}
+h1{
+  font-family:"Instrument Serif", "Public Sans", serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(2.4rem, 1.8rem + 2.6vw, 3.6rem);
+  line-height:1.05;
+  letter-spacing:-0.01em;
+  margin:18px 0 14px;
+  text-wrap:balance;
+  color:var(--ink);
+}
+.dek{
+  color:var(--ink-soft);
+  font-size:1.12rem;
+  max-width:640px;
+  margin:0 0 8px;
+}
+.meta{
+  display:flex;
+  gap:18px;
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+  font-family:"JetBrains Mono", monospace;
+  font-size:0.75rem;
+  color:var(--ink-faint);
+}
+section{ margin-top:64px; }
+h2{
+  font-family:"Instrument Serif", "Public Sans", serif;
+  font-style:italic;
+  font-size:1.85rem;
+  font-weight:400;
+  margin:0 0 6px;
+  text-wrap:balance;
+  color:var(--ink);
+}
+.section-dek{
+  color:var(--ink-soft);
+  font-size:1rem;
+  max-width:620px;
+  margin:0 0 26px;
+}
+p{ max-width:660px; }
+.callout{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  padding:24px 26px;
+}
+.cause-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+  gap:14px;
+  margin-top:22px;
+}
+.cause{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.cause .k{
+  font-family:"JetBrains Mono", monospace;
+  font-size:0.68rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+}
+.cause h3{
+  font-size:0.98rem;
+  margin:6px 0 4px;
+  font-weight:600;
+}
+.cause p{
+  font-size:0.86rem;
+  color:var(--ink-soft);
+  margin:0;
+}
+.options{ display:flex; flex-direction:column; gap:18px; }
+.option{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  padding:22px 24px;
+}
+.option-head{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.option-num{
+  font-family:"JetBrains Mono", monospace;
+  font-size:0.8rem;
+  color:var(--ink-faint);
+}
+.option h3{
+  font-size:1.15rem;
+  margin:0;
+  font-weight:700;
+}
+.option .mech{
+  color:var(--ink-soft);
+  font-size:0.92rem;
+  margin:8px 0 16px;
+  max-width:600px;
+}
+.pill{
+  font-family:"JetBrains Mono", monospace;
+  font-size:0.65rem;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  padding:2px 8px;
+  border-radius:99px;
+  margin-left:auto;
+}
+.pill.demo{ background:var(--accent-soft); color:var(--accent-ink); }
+.pill.anti{ background:var(--con-soft); color:var(--con); }
+.pc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media (max-width:600px){ .pc-grid{ grid-template-columns:1fr; } }
+.pc{
+  border-radius:8px;
+  padding:14px 16px;
+  font-size:0.88rem;
+}
+.pc.pro{ background:var(--pro-soft); color:var(--ink); }
+.pc.con{ background:var(--con-soft); color:var(--ink); }
+.pc .lbl{
+  font-family:"JetBrains Mono", monospace;
+  font-size:0.66rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:6px;
+}
+.pc.pro .lbl{ color:var(--pro); }
+.pc.con .lbl{ color:var(--con); }
+.pc ul{ margin:0; padding-left:18px; }
+.pc li{ margin-bottom:4px; }
+.pc li:last-child{ margin-bottom:0; }
+
+.stack{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:24px;
+}
+.tier{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 20px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.tier.prevent{ border-left:4px solid var(--pro); }
+.tier.absorb{ border-left:4px solid var(--accent); }
+.tier.escalate{ border-left:4px solid var(--ink-faint); }
+.tier-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.tier-head .tag{
+  font-family:"JetBrains Mono", monospace;
+  font-size:0.7rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.tier-head h4{ margin:0; font-size:1.02rem; font-weight:700; }
+.tier p{ margin:8px 0 0; color:var(--ink-soft); font-size:0.9rem; max-width:560px; }
+.avoid{
+  margin-top:14px;
+  padding:14px 20px;
+  border-radius:10px;
+  background:var(--con-soft);
+  font-size:0.88rem;
+  color:var(--ink);
+}
+.avoid b{ color:var(--con); }
+
+footer{
+  margin-top:72px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  color:var(--ink-faint);
+  font-size:0.8rem;
+  font-family:"JetBrains Mono", monospace;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <span class="eyebrow">Problem &amp; options</span>
+  <h1>Where booking promises break, and six ways to keep them</h1>
+  <p class="dek">
+    A customer picks a room, sometimes even pays for it — and the booking fails anyway, because
+    the inventory position they saw was already stale. This is the shape of that problem, and a
+    real comparison of what an organization can do about it.
+  </p>
+  <div class="meta">
+    <span>HOTEL COMMERCE</span>
+    <span>7 OPTIONS COMPARED</span>
+    <span>LAYERED-DEFENSE RECOMMENDATION</span>
+  </div>
+
+  <section>
+    <h2>The problem</h2>
+    <p class="section-dek">Four distinct failure modes, one shared consequence.</p>
+    <div class="callout">
+      <p style="margin:0; max-width:none;">
+        Search results and confirm-time inventory are never the same read. Between the moment a
+        customer sees a rate and the moment a supplier actually confirms it, the two systems can
+        drift apart — and when they do, the booking fails <em>after</em> the customer has already
+        committed: entered their card, sometimes been charged. That's the worst possible moment for
+        a dead end. It costs the sale, the trust, the support ticket, and the acquisition spend that
+        got them there in the first place.
+      </p>
+    </div>
+    <div class="cause-grid">
+      <div class="cause">
+        <span class="k">Race condition</span>
+        <h3>Inventory sells out</h3>
+        <p>The room sells to someone else between search-cache time and confirm time.</p>
+      </div>
+      <div class="cause">
+        <span class="k">Race condition</span>
+        <h3>Price changes</h3>
+        <p>The supplier repriced the rate before confirmation went through.</p>
+      </div>
+      <div class="cause">
+        <span class="k">Reliability</span>
+        <h3>Supplier timeout</h3>
+        <p>The GDS or direct-connect API errors or stalls on the confirm call itself.</p>
+      </div>
+      <div class="cause">
+        <span class="k">Adjacent</span>
+        <h3>Payment decline</h3>
+        <p>A related but distinct failure class — fraud or card decline, not an inventory problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Seven options, weighed honestly</h2>
+    <p class="section-dek">
+      Ordered from preventing the failure outright to merely surviving it. Each is a real trade-off,
+      not a strictly-better upgrade over the last.
+    </p>
+    <div class="options">
+
+      <div class="option">
+        <div class="option-head">
+          <span class="option-num">01</span>
+          <h3>Real-time inventory hold</h3>
+        </div>
+        <p class="mech">Place a short-TTL reservation with the supplier or GDS the moment the
+          customer selects a rate — before any payment step.</p>
+        <div class="pc-grid">
+          <div class="pc pro"><span class="lbl">Pro</span><ul>
+            <li>Eliminates most sold-out failures outright</li>
+            <li>Customer never sees a failure at all</li>
+            <li>Standard for airlines &amp; high-demand direct-connect hotels</li>
+          </ul></div>
+          <div class="pc con"><span class="lbl">Con</span><ul>
+            <li>Needs hold-capable APIs from every supplier — not universal</li>
+            <li>Hold expiry/release adds real complexity</li>
+            <li>Doesn't touch price-change or timeout failures</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="option">
+        <div class="option-head">
+          <span class="option-num">02</span>
+          <h3>Just-in-time re-quote</h3>
+        </div>
+        <p class="mech">Silently re-check price and availability right before capturing payment;
+          surface any change as a choice, not a failure.</p>
+        <div class="pc-grid">
+          <div class="pc pro"><span class="lbl">Pro</span><ul>
+            <li>Moves the failure point before money changes hands</li>
+            <li>Lighter to build than a full hold</li>
+            <li>Works with any supplier offering a live price check</li>
+          </ul></div>
+          <div class="pc con"><span class="lbl">Con</span><ul>
+            <li>A smaller race window still exists after the re-quote</li>
+            <li>Adds latency right at the checkout button</li>
+            <li>De-risks the failure — doesn't remove it</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="option">
+        <div class="option-head">
+          <span class="option-num">03</span>
+          <h3>Pre-computed alternative fallback</h3>
+          <span class="pill demo">this repo's approach</span>
+        </div>
+        <p class="mech">Rank comparable rooms ahead of time; the instant a booking fails, present
+          them so the customer can pivot without restarting their search.</p>
+        <div class="pc-grid">
+          <div class="pc pro"><span class="lbl">Pro</span><ul>
+            <li>Works regardless of any supplier's API sophistication</li>
+            <li>Instant — nothing is queried at the moment of failure</li>
+            <li>Turns a dead end into guided recovery, keeps the funnel</li>
+          </ul></div>
+          <div class="pc con"><span class="lbl">Con</span><ul>
+            <li>Doesn't prevent the failure — the stumble is still felt</li>
+            <li>Only as good as its ranking; a weak match reads as bait-and-switch</li>
+            <li>Needs supplier/GDS transparency internally, even if hidden from the customer</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="option">
+        <div class="option-head">
+          <span class="option-num">04</span>
+          <h3>Overbooking buffer</h3>
+        </div>
+        <p class="mech">Allocate or contract slightly more capacity than shown, absorbing normal
+          demand variance for merchant/opaque inventory.</p>
+        <div class="pc-grid">
+          <div class="pc pro"><span class="lbl">Pro</span><ul>
+            <li>Removes the failure at the customer-facing layer entirely</li>
+            <li>Already proven in opaque/allocation booking models</li>
+          </ul></div>
+          <div class="pc con"><span class="lbl">Con</span><ul>
+            <li>Real financial risk exposure</li>
+            <li>Only fits merchant/allocation inventory, not pass-through agency/GDS</li>
+            <li>A buffer breach still fails — now after payment, needing #03 as backstop</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="option">
+        <div class="option-head">
+          <span class="option-num">05</span>
+          <h3>Deferred confirmation</h3>
+        </div>
+        <p class="mech">Accept payment provisionally, confirm with the supplier asynchronously,
+          notify the customer of final status shortly after.</p>
+        <div class="pc-grid">
+          <div class="pc pro"><span class="lbl">Pro</span><ul>
+            <li>Decouples the UX from live supplier latency</li>
+            <li>Allows batching/retry against slow suppliers</li>
+          </ul></div>
+          <div class="pc con"><span class="lbl">Con</span><ul>
+            <li>Breaks the now-standard expectation of instant confirmation</li>
+            <li>A late failure lands worse — already charged, resolved by follow-up contact</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="option">
+        <div class="option-head">
+          <span class="option-num">06</span>
+          <h3>Human-assisted recovery</h3>
+        </div>
+        <p class="mech">Route the failure to a live agent to manually rebook or offer
+          compensation.</p>
+        <div class="pc-grid">
+          <div class="pc pro"><span class="lbl">Pro</span><ul>
+            <li>Handles what automation can't — no good alternative, VIP itineraries</li>
+            <li>Human touch can rebuild trust with a gesture automation can't offer</li>
+          </ul></div>
+          <div class="pc con"><span class="lbl">Con</span><ul>
+            <li>Doesn't scale, expensive per case</li>
+            <li>Slower — queue time, inconsistent outcomes</li>
+            <li>Only sound as a fallback beneath automated recovery</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="option">
+        <div class="option-head">
+          <span class="option-num">07</span>
+          <h3>Static availability cache</h3>
+          <span class="pill anti">baseline, not a fix</span>
+        </div>
+        <p class="mech">Show search results from a cache refreshed every few minutes; no hold, no
+          live re-check — find out at confirm time.</p>
+        <div class="pc-grid">
+          <div class="pc pro"><span class="lbl">Pro</span><ul>
+            <li>Cheapest to build</li>
+            <li>Fastest search page</li>
+          </ul></div>
+          <div class="pc con"><span class="lbl">Con</span><ul>
+            <li>Highest failure rate of any option here</li>
+            <li>This is the problem the other six exist to solve</li>
+          </ul></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>A layered defense, not a single pick</h2>
+    <p class="section-dek">
+      These six options aren't mutually exclusive — each earns a specific place in the stack.
+    </p>
+    <div class="stack">
+      <div class="tier prevent">
+        <div class="tier-head"><span class="tag">Prevent</span><h4>Real-time hold + just-in-time re-quote</h4></div>
+        <p>Wherever the supplier's API allows it — usually merchant/direct-connect inventory —
+          stop the failure before it happens.</p>
+      </div>
+      <div class="tier absorb">
+        <div class="tier-head"><span class="tag">Absorb</span><h4>Pre-computed alternative fallback</h4></div>
+        <p>The universal safety net. Works no matter what the supplier supports, so it catches
+          everything prevention couldn't reach.</p>
+      </div>
+      <div class="tier escalate">
+        <div class="tier-head"><span class="tag">Escalate</span><h4>Human-assisted recovery</h4></div>
+        <p>For what the automated net can't resolve on its own — no viable alternative, VIP,
+          multi-room itineraries.</p>
+      </div>
+    </div>
+    <div class="avoid">
+      Overbooking buffers earn a place <b>only</b> where the commercial model (merchant/opaque)
+      already carries that risk. Deferred confirmation and a static-only cache should not be
+      load-bearing strategies — both widen the customer-facing failure surface instead of
+      narrowing it.
+    </div>
+  </section>
+
+  <footer>zero-booking-failure · problem &amp; options analysis</footer>
+</div>
+</body>
+</html>

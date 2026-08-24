@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RateOption, Room } from '@/lib/data/types';
-import { buildRecommendations, pickClosestPriceAlternative, pickSameRoomUpsell } from './recommend';
+import { buildRecommendations, confirmRecommendations, pickClosestPriceAlternative, pickSameRoomUpsell } from './recommend';
 
 let rateCounter = 0;
 function makeRate(overrides: Partial<RateOption> = {}): RateOption {
@@ -182,5 +182,110 @@ describe('buildRecommendations', () => {
     const selectedRate = makeRate();
     const recs = buildRecommendations([], 'missing', selectedRate);
     expect(recs).toEqual({ closestPrice: null, sameRoomUpsell: null });
+  });
+
+  it('pre-attempt picks always report priceConfirmedAtRank 0 — no check has run yet', () => {
+    const selectedRate = makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 100 });
+    const selected = makeRoom({ roomId: 'selected', totalBeds: 1, rates: [selectedRate] });
+    const otherRoom = makeRoom({
+      roomId: 'other',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 120 })],
+    });
+
+    const recs = buildRecommendations([selected, otherRoom], 'selected', selectedRate);
+    expect(recs.closestPrice?.priceConfirmedAtRank).toBe(0);
+  });
+});
+
+describe('confirmRecommendations', () => {
+  // The simulated availability check (isRateStillAvailable) deterministically treats the
+  // top-ranked candidate as already gone whenever a fallback candidate exists, so these
+  // tests exercise real fall-through behavior rather than a random/happy-path stub.
+
+  it('falls through to the next-best candidate when the top pick fails its check', () => {
+    const selectedRate = makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 100 });
+    const selected = makeRoom({ roomId: 'selected', totalBeds: 1, rates: [selectedRate] });
+    const best = makeRoom({
+      roomId: 'best',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 105 })],
+    });
+    const secondBest = makeRoom({
+      roomId: 'second-best',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 130 })],
+    });
+
+    // Sanity check: without revalidation, the top pick would be "best".
+    expect(pickClosestPriceAlternative([selected, best, secondBest], selected, selectedRate)?.room.roomId).toBe('best');
+
+    const { recommendations, audit } = confirmRecommendations([selected, best, secondBest], 'selected', selectedRate);
+    expect(recommendations.closestPrice?.room.roomId).toBe('second-best');
+    expect(recommendations.closestPrice?.priceConfirmedAtRank).toBe(1);
+
+    // Both candidates that were actually evaluated (the failed top pick, then the one that
+    // passed) have their own result kept — not just the final winner.
+    expect(audit.closestPrice).toHaveLength(2);
+    expect(audit.closestPrice.map((c) => [c.room.roomId, c.priceConfirmed])).toEqual([
+      ['best', false],
+      ['second-best', true],
+    ]);
+  });
+
+  it('stops checking as soon as a candidate passes — later candidates are never evaluated', () => {
+    const selectedRate = makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 100 });
+    const selected = makeRoom({ roomId: 'selected', totalBeds: 1, rates: [selectedRate] });
+    const best = makeRoom({
+      roomId: 'best',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 105 })],
+    });
+    const secondBest = makeRoom({
+      roomId: 'second-best',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 130 })],
+    });
+    const thirdBest = makeRoom({
+      roomId: 'third-best',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 999 })],
+    });
+
+    const { audit } = confirmRecommendations([selected, best, secondBest, thirdBest], 'selected', selectedRate);
+
+    // Only the failed top pick and the passing next-best were ever checked — the third
+    // candidate was never touched, proving the check doesn't eagerly scan every alternate.
+    expect(audit.closestPrice.map((c) => c.room.roomId)).toEqual(['best', 'second-best']);
+  });
+
+  it('confirms the sole candidate on the first try when there is nothing to fall back to', () => {
+    const selectedRate = makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 100 });
+    const selected = makeRoom({ roomId: 'selected', totalBeds: 1, rates: [selectedRate] });
+    const onlyAlternative = makeRoom({
+      roomId: 'only',
+      totalBeds: 1,
+      rates: [makeRate({ isRefundable: false, hasBreakfast: false, totalPrice: 120 })],
+    });
+
+    const { recommendations, audit } = confirmRecommendations([selected, onlyAlternative], 'selected', selectedRate);
+    expect(recommendations.closestPrice?.room.roomId).toBe('only');
+    expect(recommendations.closestPrice?.priceConfirmedAtRank).toBe(0);
+    expect(audit.closestPrice).toEqual([expect.objectContaining({ priceConfirmed: true })]);
+  });
+
+  it('applies the same fall-through behavior to the same-room upsell slot, checking every rate', () => {
+    const selectedRate = makeRate({ priceKey: 'selected', totalPrice: 100 });
+    const bestUpsell = makeRate({ priceKey: 'best-upsell', totalPrice: 120, isRefundable: true });
+    const secondUpsell = makeRate({ priceKey: 'second-upsell', totalPrice: 150, isRefundable: true });
+    const room = makeRoom({ roomId: 'selected', rates: [selectedRate, bestUpsell, secondUpsell] });
+
+    const { recommendations, audit } = confirmRecommendations([room], 'selected', selectedRate);
+    expect(recommendations.sameRoomUpsell?.rate.priceKey).toBe('second-upsell');
+    expect(recommendations.sameRoomUpsell?.priceConfirmedAtRank).toBe(1);
+    expect(audit.sameRoomUpsell.map((c) => [c.rate.priceKey, c.priceConfirmed])).toEqual([
+      ['best-upsell', false],
+      ['second-upsell', true],
+    ]);
   });
 });

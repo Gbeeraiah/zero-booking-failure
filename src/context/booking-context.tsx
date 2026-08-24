@@ -1,8 +1,8 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import type { RateOption, RecommendationSlot, Recommendations } from '@/lib/data/types';
-import { buildRecommendations } from '@/lib/basket/recommend';
+import type { RateOption, RecommendationSlot, Recommendations, RevalidationAudit } from '@/lib/data/types';
+import { buildRecommendations, confirmRecommendations } from '@/lib/basket/recommend';
 import { rooms } from '@/lib/data/hotel';
 import { simulateBooking, type BookingResult } from '@/lib/booking/mockBooking';
 import { createFunnelEvent, logFunnelEvent, type FunnelEvent } from '@/lib/funnel/events';
@@ -14,6 +14,12 @@ interface PersistedState {
   selectedRoomId: string | null;
   selectedRate: RateOption | null;
   recommendations: Recommendations;
+  /**
+   * Per-candidate price/availability check results for every alternate rate
+   * in the basket, from the most recent failed attempt. `null` until a
+   * checkout attempt has actually failed at least once.
+   */
+  revalidationAudit: RevalidationAudit | null;
   checkoutAttemptCount: number;
   activeAlternative: RecommendationSlot | null;
   funnelEvents: FunnelEvent[];
@@ -40,6 +46,7 @@ const INITIAL_STATE: PersistedState = {
   selectedRoomId: null,
   selectedRate: null,
   recommendations: EMPTY_RECOMMENDATIONS,
+  revalidationAudit: null,
   checkoutAttemptCount: 0,
   activeAlternative: null,
   funnelEvents: [],
@@ -106,19 +113,38 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
 
     appendEvent(createFunnelEvent('CHECKOUT_ATTEMPT', { attemptNumber, success: result.success }));
 
-    setState((prev) => ({ ...prev, checkoutAttemptCount: attemptNumber }));
+    if (!result.success && state.selectedRoomId && state.selectedRate) {
+      // The basket was built at rate-selection time and may be stale by now — re-check
+      // EVERY alternate rate's price/availability right before any of them is ever shown
+      // to the customer, and keep each candidate's result (not just the winner's).
+      const { recommendations, audit } = confirmRecommendations(rooms, state.selectedRoomId, state.selectedRate);
 
-    if (!result.success) {
       appendEvent(
-        createFunnelEvent('ALTERNATIVE_SHOWN', {
-          closestPriceRoomId: state.recommendations.closestPrice?.room.roomId ?? null,
-          sameRoomUpsellPriceKey: state.recommendations.sameRoomUpsell?.rate.priceKey ?? null,
+        createFunnelEvent('RECOMMENDATIONS_REVALIDATED', {
+          closestPrice: audit.closestPrice.map((c) => ({ priceKey: c.rate.priceKey, priceConfirmed: c.priceConfirmed })),
+          sameRoomUpsell: audit.sameRoomUpsell.map((c) => ({ priceKey: c.rate.priceKey, priceConfirmed: c.priceConfirmed })),
         })
       );
+
+      setState((prev) => ({
+        ...prev,
+        checkoutAttemptCount: attemptNumber,
+        recommendations,
+        revalidationAudit: audit,
+      }));
+
+      appendEvent(
+        createFunnelEvent('ALTERNATIVE_SHOWN', {
+          closestPriceRoomId: recommendations.closestPrice?.room.roomId ?? null,
+          sameRoomUpsellPriceKey: recommendations.sameRoomUpsell?.rate.priceKey ?? null,
+        })
+      );
+    } else {
+      setState((prev) => ({ ...prev, checkoutAttemptCount: attemptNumber }));
     }
 
     return result;
-  }, [appendEvent, state.checkoutAttemptCount, state.recommendations]);
+  }, [appendEvent, state.checkoutAttemptCount, state.selectedRoomId, state.selectedRate]);
 
   const resetCheckout = useCallback(() => {
     setState((prev) => ({ ...prev, checkoutAttemptCount: 0, activeAlternative: null }));
